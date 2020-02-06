@@ -30,7 +30,9 @@ import java.util.logging.Level;
 import org.adempiere.exceptions.AdempiereException;
 import org.adempiere.exceptions.BPartnerNoAddressException;
 import org.adempiere.exceptions.DBException;
+import org.adempiere.model.POWrapper;
 import org.adempierelbr.model.MLBRTax;
+import org.adempierelbr.wrapper.I_W_C_DocType;
 import org.adempierelbr.wrapper.I_W_C_Invoice;
 import org.compiere.print.ReportEngine;
 import org.compiere.process.DocAction;
@@ -1782,7 +1784,9 @@ public class MInvoice extends X_C_Invoice implements DocAction
 		{
 			newBalance = newBalance.add(invAmt);
 			//
-			if (bp.getFirstSale() == null)
+			I_W_C_DocType dt = POWrapper.create(new MDocType (getCtx(), getC_DocTypeTarget_ID(), get_TrxName()), I_W_C_DocType.class);
+			
+			if (bp.getFirstSale() == null && dt.islbr_HasOpenItems())
 				bp.setFirstSale(getDateInvoiced());
 			BigDecimal newLifeAmt = bp.getActualLifeTimeValue();
 			if (newLifeAmt == null)
