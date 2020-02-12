@@ -21,7 +21,6 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Properties;
 import java.util.Random;
-import java.util.stream.Collectors;
 
 import javax.xml.bind.JAXBException;
 
@@ -812,7 +811,8 @@ public class MLBRMDFe extends X_LBR_MDFe implements DocAction, DocOptions
 		/**
 		 * 	Seguro
 		 */
-		getInsurance().stream().forEach(ins -> 
+		for (MLBRMDFeInsurance ins : getInsurance())
+//		getInsurance().stream().forEach(ins -> 
 		{
 			Seg seg = infMDFe.addNewSeg();
 			InfResp infResp = seg.addNewInfResp();
@@ -837,16 +837,22 @@ public class MLBRMDFe extends X_LBR_MDFe implements DocAction, DocOptions
 			//	Averbação
 			if (ins.getLBR_InsuranceAnnot() != null)
 			{
-				Arrays.asList(ins.getLBR_InsuranceAnnot().split(";")).stream()
-					.filter(s -> !s.trim().isEmpty())
-					.map(TextUtil::toNumeric)
-					.collect(Collectors.toSet())
-					.forEach(annot ->
-					{
-						seg.addNAver(annot);
-					});
+				for (String annot : Arrays.asList(ins.getLBR_InsuranceAnnot().split(";")))
+				{
+					if (annot == null || annot.trim().isEmpty())
+						continue;
+					seg.addNAver(TextUtil.toNumeric(annot));
+				}
+//				Arrays.asList(ins.getLBR_InsuranceAnnot().split(";")).stream()
+//					.filter(s -> !s.trim().isEmpty())
+//					.map(TextUtil::toNumeric)
+//					.collect(Collectors.toSet())
+//					.forEach(annot ->
+//					{
+//						seg.addNAver(annot);
+//					});
 			}
-		});
+		}
 		
 		/**
 		 * 	Autorizados
@@ -854,34 +860,47 @@ public class MLBRMDFe extends X_LBR_MDFe implements DocAction, DocOptions
 		List<MLBRAuthorizedAccessXML> accessXMLs = Arrays.asList (MLBRAuthorizedAccessXML.get (oi.getAD_Org_ID (), 0));
 		
 		//	PJ
-		accessXMLs.stream()
-			//	Only PJ
-			.filter(x -> I_W_C_BPartner.LBR_BPTYPEBR_PJ_LegalEntity.equals(x.getlbr_BPTypeBR()))
-			//	Only one field needed
-			.map(MLBRAuthorizedAccessXML::getCNPJ)
-			//	Make it Unique
-			.collect(Collectors.toSet())
-			//	Include
-			.forEach(x -> 
+		for (MLBRAuthorizedAccessXML x : accessXMLs)
+		{
+			if (I_W_C_BPartner.LBR_BPTYPEBR_PJ_LegalEntity.equals(x.getlbr_BPTypeBR()))
 			{
 				AutXML autXML = infMDFe.addNewAutXML();
-				autXML.setCNPJ(x);
-			});
-		
-		//	PF
-		accessXMLs.stream()
-			//	Only PF
-			.filter(x -> I_W_C_BPartner.LBR_BPTYPEBR_PF_Individual.equals(x.getlbr_BPTypeBR()))
-			//	Only one field needed
-			.map(MLBRAuthorizedAccessXML::getCPF)
-			//	Make it Unique
-			.collect(Collectors.toSet())
-			//	Include
-			.forEach(x -> 
+				autXML.setCNPJ(x.getCNPJ());
+			}
+			else if (I_W_C_BPartner.LBR_BPTYPEBR_PF_Individual.equals(x.getlbr_BPTypeBR()))
 			{
 				AutXML autXML = infMDFe.addNewAutXML();
-				autXML.setCPF(x);
-			});
+				autXML.setCNPJ(x.getCPF());
+			}
+		}
+//		accessXMLs.stream()
+//			//	Only PJ
+//			.filter(x -> I_W_C_BPartner.LBR_BPTYPEBR_PJ_LegalEntity.equals(x.getlbr_BPTypeBR()))
+//			//	Only one field needed
+//			.map(MLBRAuthorizedAccessXML::getCNPJ)
+//			//	Make it Unique
+//			.collect(Collectors.toSet())
+//			//	Include
+//			.forEach(x -> 
+//			{
+//				AutXML autXML = infMDFe.addNewAutXML();
+//				autXML.setCNPJ(x);
+//			});
+//		
+//		//	PF
+//		accessXMLs.stream()
+//			//	Only PF
+//			.filter(x -> I_W_C_BPartner.LBR_BPTYPEBR_PF_Individual.equals(x.getlbr_BPTypeBR()))
+//			//	Only one field needed
+//			.map(MLBRAuthorizedAccessXML::getCPF)
+//			//	Make it Unique
+//			.collect(Collectors.toSet())
+//			//	Include
+//			.forEach(x -> 
+//			{
+//				AutXML autXML = infMDFe.addNewAutXML();
+//				autXML.setCPF(x);
+//			});
 		
 		MLBRNFConfig config = MLBRNFConfig.get(getAD_Org_ID());
 		
@@ -928,7 +947,7 @@ public class MLBRMDFe extends X_LBR_MDFe implements DocAction, DocOptions
 		try 
 		{
 			if (LBR_COMMTYPE_Contingent.equals(getLBR_CommType()))
-				qrCodeURL.append("&sign=").append(new SignatureUtil (POWrapper.getPO (oi), SignatureUtil.RECEPCAO_MDFE).signASCII (key.toString() + ide.getCDV()));
+				qrCodeURL.append("&sign=").append(new SignatureUtil ((MOrgInfo) POWrapper.getPO (oi), SignatureUtil.RECEPCAO_MDFE).signASCII (key.toString() + ide.getCDV()));
 		}
 		catch (Exception e)
 		{
