@@ -119,7 +119,7 @@ public class EFDUtil {
 	/**
 	 * TODO: ALTERAR E DEIXAR DINAMICO
 	 */
-	private static final String COD_VER = "013";	// A Partir de Jan/19
+	private static final String COD_VER = "014";	// A Partir de Jan/19
 	private static final String COD_FIN = "0"; 		// Remessa do Arquivo Original
 	private static final String IND_PERFIL = "A"; 	// Perfil A
 	private static final String COD_DOC_IMP = "0"; 	// Declaração de Importacao
@@ -2303,6 +2303,7 @@ public class EFDUtil {
 		reg.setIND_GIAF1(("PE".equals(Region) ? "S" : "N"));
 		reg.setIND_GIAF3(("PE".equals(Region) ? "S" : "N"));
 		reg.setIND_GIAF4(("PE".equals(Region) ? "S" : "N"));
+		reg.setIND_REST_RESSARC_COMPL_ICMS("N");
 		
 		return reg;
 	}
