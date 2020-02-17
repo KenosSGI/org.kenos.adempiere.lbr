@@ -35,6 +35,9 @@ public class BLOCO0 {
 	@XMLFieldProperties(id = "R0001")
 	private R0001 r0001;
 
+	@XMLFieldProperties(id = "R0002")
+	private R0002 r0002;
+
 	@XMLFieldProperties(id = "R0005")
 	private R0005 r0005;
 
@@ -89,6 +92,14 @@ public class BLOCO0 {
 
 	public void setR0001(R0001 r0001) {
 		this.r0001 = r0001;
+	}
+
+	public R0002 getR0002() {
+		return r0002;
+	}
+
+	public void setR0002(R0002 r0002) {
+		this.r0002 = r0002;
 	}
 
 	public List<R0150> getR0150() {
@@ -266,6 +277,7 @@ public class BLOCO0 {
 		//
 		result.append(r0000);
 		result.append(r0001);
+		result.append(r0002);
 		result.append(r0005);
 		result.append(r0100);
 

@@ -31,6 +31,7 @@ import org.adempierelbr.sped.efd.bean.BLOCOE;
 import org.adempierelbr.sped.efd.bean.BLOCOG;
 import org.adempierelbr.sped.efd.bean.BLOCOH;
 import org.adempierelbr.sped.efd.bean.BLOCOK;
+import org.adempierelbr.sped.efd.bean.R0002;
 import org.adempierelbr.sped.efd.bean.R0190;
 import org.adempierelbr.sped.efd.bean.R0200;
 import org.adempierelbr.sped.efd.bean.R0460;
@@ -50,6 +51,7 @@ import org.compiere.model.MElementValue;
 import org.compiere.model.MOrgInfo;
 import org.compiere.model.MPeriod;
 import org.compiere.model.MProduct;
+import org.compiere.model.MSysConfig;
 import org.compiere.model.Query;
 import org.compiere.process.ProcessInfoParameter;
 import org.compiere.process.SvrProcess;
@@ -261,6 +263,10 @@ public class ProcGenerateEFD extends SvrProcess
 			
 			// 0000 - dados da empresa
 			bloco0.setR0000(EFDUtil.createR0000(getCtx(), dateFrom, dateTo, p_AD_Org_ID, null));
+			
+			// 0002 FIXME
+			if ("0".equals(bloco0.getR0000().getIND_ATIV()))	// 0 - Industrial
+					bloco0.setR0002(new R0002(MSysConfig.getValue("LBR_SPED_CLAS_ESTAB_IND", "00")));
 			
 			// 0005 - dados adicionais da org
 			bloco0.setR0005(EFDUtil.createR0005(getCtx(), p_AD_Org_ID, null));
