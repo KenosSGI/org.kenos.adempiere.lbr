@@ -287,6 +287,32 @@ public class ValidatorInvoice implements ModelValidator
 				}
 			}
 		}	//	new
+		//	Invoice Created from RMA using process Create From, don't fill M_RMA_ID on the Invoice's Header
+		else if (type == TYPE_BEFORE_NEW && iLineW.getM_RMALine_ID() > 0)
+		{
+			MInvoice invoice = (MInvoice) iLineW.getC_Invoice();
+			I_W_C_Invoice invoiceW = POWrapper.create(invoice, I_W_C_Invoice.class);
+			
+			//	If RMA is Null fill it
+			if (invoiceW.getM_RMA_ID() == 0)
+			{
+				invoiceW.setM_RMA_ID( iLineW.getM_RMALine().getM_RMA_ID());
+				invoice.save();
+			}
+			
+			try
+            {
+            	 // Freight
+                BigDecimal freightamt = iLineW.getM_RMALine().getM_InOutLine().getC_OrderLine().getFreightAmt();
+                
+                if (BigDecimal.ZERO.compareTo(freightamt) < 0)
+                	iLineW.setFreightAmt(freightamt);
+            }
+            catch(Exception e)
+            {
+            	log.fine("Erro to set Freight on Invoice " + iLineW.getC_Invoice_ID());
+            }
+		}
 		//
 		return null;
 	} 	//	modelChange
