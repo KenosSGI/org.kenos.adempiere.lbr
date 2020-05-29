@@ -17,6 +17,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
 import java.io.StringReader;
+import java.nio.charset.Charset;
 import java.sql.Timestamp;
 import java.util.Base64;
 import java.util.Properties;
@@ -54,6 +55,8 @@ import br.inf.portalfiscal.www.mdfe.wsdl.mdferecepcaosinc.MDFeRecepcaoSincStub;
  */
 public class MDFeRecepcao extends SvrProcess
 {
+	private static final String CHARSET_NAME = "UTF-8";
+
 	/**	Static Logger	*/
 	private static CLogger	s_log	= CLogger.getCLogger (MDFeRecepcao.class);
 	
@@ -133,6 +136,8 @@ public class MDFeRecepcao extends SvrProcess
 		//	XML
 		String wrapped = MDFeUtil.getWrapped (sb, "mdfeDadosMsg", "http://www.portalfiscal.inf.br/mdfe/wsdl/MDFeRecepcaoSinc");
 		XMLStreamReader data = XMLInputFactory.newInstance().createXMLStreamReader(new StringReader(wrapped));
+
+		s_log.fine (wrapped.toString());
 
 		//	Prepara a Transmissão
 		MLBRDigitalCertificate.setCertificate (p_ctx, mdfe.getAD_Org_ID());
@@ -216,14 +221,14 @@ public class MDFeRecepcao extends SvrProcess
 	private static String encode(byte[] compress)
 	{  
 		byte[] encoded = Base64.getEncoder().encode(compress);  
-		return new String(encoded);  
+		return new String(encoded, Charset.forName(CHARSET_NAME));  
 	}  
 	
 	public static byte[] compress(String data) throws IOException 
 	{
 		ByteArrayOutputStream bos = new ByteArrayOutputStream(data.length());
 		GZIPOutputStream gzip = new GZIPOutputStream(bos);
-		gzip.write(data.getBytes());
+		gzip.write(data.getBytes(CHARSET_NAME));
 		gzip.close();
 		byte[] compressed = bos.toByteArray();
 		bos.close();
