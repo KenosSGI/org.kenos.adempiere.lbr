@@ -713,7 +713,7 @@ public class NFeXMLGenerator
 						dest.setIndIEDest (IND_IE_NAO_CONTRIB);	//	Homologação
 					
 					//	SUFRAMA
-					if ("AM".equals (nf.getlbr_BPRegion()) && nf.getlbr_BPSuframa() != null && !nf.getlbr_BPSuframa().isEmpty())
+					if (nf.getlbr_BPSuframa() != null && !nf.getlbr_BPSuframa().isEmpty())
 						dest.setISUF (toNumericStr (nf.getlbr_BPSuframa()));
 				}
 				
