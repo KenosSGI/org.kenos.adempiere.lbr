@@ -4109,16 +4109,14 @@ public class X_LBR_NotaFiscal extends PO implements I_LBR_NotaFiscal, I_Persiste
 		return ii.intValue();
 	}
 
-	/** lbr_PaymentRule AD_Reference_ID=1000035 */
-	public static final int LBR_PAYMENTRULE_AD_Reference_ID=1000035;
-	/** Cash = X */
-	public static final String LBR_PAYMENTRULE_INACTIVE_Cash = "X";
-	/** Check = C */
-	public static final String LBR_PAYMENTRULE_INACTIVE_Check = "C";
-	/** Bill = B */
-	public static final String LBR_PAYMENTRULE_INACTIVE_Bill = "B";
-	/** Direct Deposit = D */
-	public static final String LBR_PAYMENTRULE_INACTIVE_DirectDeposit = "D";
+	/** Cash (old) = X */
+	public static final String LBR_PAYMENTRULE_CashOld = "X";
+	/** Check (old) = C */
+	public static final String LBR_PAYMENTRULE_CheckOld = "C";
+	/** Bill (old) = B */
+	public static final String LBR_PAYMENTRULE_BillOld = "B";
+	/** Direct Deposit (old) = D */
+	public static final String LBR_PAYMENTRULE_DirectDepositOld = "D";
 	/** Cash = 01 */
 	public static final String LBR_PAYMENTRULE_Cash = "01";
 	/** Check = 02 */
@@ -4137,14 +4135,22 @@ public class X_LBR_NotaFiscal extends PO implements I_LBR_NotaFiscal, I_Persiste
 	public static final String LBR_PAYMENTRULE_GiftCard = "12";
 	/** Fuel Voucher = 13 */
 	public static final String LBR_PAYMENTRULE_FuelVoucher = "13";
-	/** Trade Bill = 14 */
-	public static final String LBR_PAYMENTRULE_TradeBill = "14";
-	/** Bill = 15 */
-	public static final String LBR_PAYMENTRULE_Bill = "15";
+	/** Trade Bill (old) = 14 */
+	public static final String LBR_PAYMENTRULE_TradeBillOld = "14";
+	/** Bank Slip = 15 */
+	public static final String LBR_PAYMENTRULE_BankSlip = "15";
 	/** No Payment Required = 90 */
 	public static final String LBR_PAYMENTRULE_NoPaymentRequired = "90";
 	/** Other = 99 */
 	public static final String LBR_PAYMENTRULE_Other = "99";
+	/** Bank Deposit = 16 */
+	public static final String LBR_PAYMENTRULE_BankDeposit = "16";
+	/** Instant Payment (PIX) = 17 */
+	public static final String LBR_PAYMENTRULE_InstantPaymentPIX = "17";
+	/** Bank Transfer, Digital Wallet = 18 */
+	public static final String LBR_PAYMENTRULE_BankTransferDigitalWallet = "18";
+	/** Loyalty Program, Cashback, Virtual Credit = 19 */
+	public static final String LBR_PAYMENTRULE_LoyaltyProgramCashbackVirtualCredit = "19";
 	/** Set Payment Rule.
 		@param lbr_PaymentRule 
 		How you pay the invoice
