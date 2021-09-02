@@ -73,6 +73,11 @@ Versões
 Listagem das principais mudanças. As correções menos importantes podem não constar na listagem, caso deseje verificar detalhadamente é possível verificar os commits [clicando aqui][9].
 
 
+
+1. LBR-202109 [[Download]][95] [[Seed PostgreSQL]][95]
+
+	* Novas formas de pagamento NT 2020.006
+
 1. LBR-201911 [[Download]][95] [[Seed PostgreSQL]][95]
 
 	* Versão 3.00a do MDF-e
