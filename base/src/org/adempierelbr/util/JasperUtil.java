@@ -242,4 +242,20 @@ public class JasperUtil
 		catch (Exception e){}
 		return result;
 	}
+	
+	/**
+	 * 	Check if an object is blank (string only) or null
+	 * 	@param obj
+	 * 	@return
+	 */
+	public static boolean isBlankOrNull (Object obj)
+	{
+		if (obj == null)
+			return true;
+		
+		else if (obj instanceof String && ((String) obj).trim().isEmpty())
+			return true;
+		
+		return false;
+	}	//	isBlankOrNull
 }	//	JasperUtil

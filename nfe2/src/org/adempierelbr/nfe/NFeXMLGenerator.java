@@ -133,7 +133,6 @@ import br.inf.portalfiscal.nfe.v400.TNFe.InfNFe.InfAdic;
 import br.inf.portalfiscal.nfe.v400.TNFe.InfNFe.InfAdic.ObsCont;
 import br.inf.portalfiscal.nfe.v400.TNFe.InfNFe.Pag;
 import br.inf.portalfiscal.nfe.v400.TNFe.InfNFe.Pag.DetPag;
-import br.inf.portalfiscal.nfe.v400.TNFe.InfNFe.Pag.DetPag.TPag;
 import br.inf.portalfiscal.nfe.v400.TNFe.InfNFe.Total;
 import br.inf.portalfiscal.nfe.v400.TNFe.InfNFe.Total.ICMSTot;
 import br.inf.portalfiscal.nfe.v400.TNFe.InfNFe.Transp;
@@ -145,7 +144,6 @@ import br.inf.portalfiscal.nfe.v400.TUf;
 import br.inf.portalfiscal.nfe.v400.TUfEmi;
 import br.inf.portalfiscal.nfe.v400.TVeiculo;
 import br.inf.portalfiscal.nfe.v400.Torig;
-import br.inf.portalfiscal.nfe.v6v.TUfCons;
 
 /**
  * 	Gera o arquivo XML
@@ -360,18 +358,8 @@ public class NFeXMLGenerator
 	private static final String DET_ESPEC_COMB 		= "LA01";
 	
 	/** Forma de pagamento													  */
-	private static final DetPag.TPag.Enum DET_TP_PAG_DINHEIRO 	= DetPag.TPag.X_01;
-	private static final DetPag.TPag.Enum DET_TP_PAG_CHEQUE 		= DetPag.TPag.X_02;
-	private static final DetPag.TPag.Enum DET_TP_PAG_CTCREDITO 	= DetPag.TPag.X_03;
-	private static final DetPag.TPag.Enum DET_TP_PAG_CTDEBITO 	= DetPag.TPag.X_04;
-	private static final DetPag.TPag.Enum DET_TP_PAG_CRED_LOJA 	= DetPag.TPag.X_05;
-	private static final DetPag.TPag.Enum DET_TP_PAG_VL_ALIMEN 	= DetPag.TPag.X_10;
-	private static final DetPag.TPag.Enum DET_TP_PAG_VL_REFEI 	= DetPag.TPag.X_11;
-	private static final DetPag.TPag.Enum DET_TP_PAG_VL_PRESE 	= DetPag.TPag.X_12;
-	private static final DetPag.TPag.Enum DET_TP_PAG_VL_COMB 		= DetPag.TPag.X_13;
-	private static final DetPag.TPag.Enum DET_TP_PAG_DUPL_MERC 	= DetPag.TPag.X_14;
-	private static final DetPag.TPag.Enum DET_TP_PAG_SEM_PAGAM 	= DetPag.TPag.X_90;
-	private static final DetPag.TPag.Enum DET_TP_PAG_OUTROS 		= DetPag.TPag.X_99;
+	private static final String DET_TP_PAG_SEM_PAGAM 	= "90";
+	private static final String DET_TP_PAG_OUTROS 		= "99";
 	
 	/** Indicador de Produção em escala relevante							  */
 	private static final TNFe.InfNFe.Det.Prod.IndEscala.Enum PROD_EM_ESCALA_REL = TNFe.InfNFe.Det.Prod.IndEscala.S;
@@ -1991,7 +1979,7 @@ public class NFeXMLGenerator
 						MLBRNotaFiscal.LBR_PAYMENTRULE_BankDeposit, MLBRNotaFiscal.LBR_PAYMENTRULE_InstantPaymentPIX,
 						MLBRNotaFiscal.LBR_PAYMENTRULE_BankTransferDigitalWallet, MLBRNotaFiscal.LBR_PAYMENTRULE_LoyaltyProgramCashbackVirtualCredit))
 				{
-					dPag.setTPag(TPag.Enum.forString(paymentRule));
+					dPag.setTPag(paymentRule);
 				}
 				//	Outra Regra
 				else
