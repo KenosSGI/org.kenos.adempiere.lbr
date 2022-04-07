@@ -124,6 +124,7 @@ import br.inf.portalfiscal.nfe.v400.TNFe.InfNFe.Det.Prod.VeicProd.VIN;
 import br.inf.portalfiscal.nfe.v400.TNFe.InfNFe.Emit;
 import br.inf.portalfiscal.nfe.v400.TNFe.InfNFe.Exporta;
 import br.inf.portalfiscal.nfe.v400.TNFe.InfNFe.Ide;
+import br.inf.portalfiscal.nfe.v400.TNFe.InfNFe.Ide.IndIntermed;
 import br.inf.portalfiscal.nfe.v400.TNFe.InfNFe.Ide.IndPres;
 import br.inf.portalfiscal.nfe.v400.TNFe.InfNFe.Ide.NFref;
 import br.inf.portalfiscal.nfe.v400.TNFe.InfNFe.Ide.NFref.RefECF;
@@ -518,11 +519,27 @@ public class NFeXMLGenerator
 		ide.setProcEmi (TProcEmi.X_0);
 		ide.setVerProc (NFeUtil.VERSAO_APP);
 		
+		//	Indicador de compra via market place
+		if (ide.getIndPres().equals(IndPres.X_1)
+				|| ide.getIndPres().equals(IndPres.X_2)
+				|| ide.getIndPres().equals(IndPres.X_3)
+				|| ide.getIndPres().equals(IndPres.X_4)
+				|| ide.getIndPres().equals(IndPres.X_9))
+		{
+			// 0 - Sem Intermediador
+			// 1 - Com Intermediador/Marketplace
+			ide.setIndIntermed(IndIntermed.X_1);
+		}
+		Timestamp dateDocRef = null;
+		
 		//	BA. Documento Fiscal Referenciado
 		MLBRNotaFiscalDocRef[] docRefs = MLBRNotaFiscalDocRef.get (nf.getLBR_NotaFiscal_ID(), nf.get_TrxName());		
 		for (MLBRNotaFiscalDocRef docRef: docRefs)
 		{
 			NFref nFref = ide.addNewNFref();
+
+			if (docRef.getLBR_NFeReferenced_ID() > 0)
+				dateDocRef = docRef.getLBR_NFeReferenced().getDateDoc();
 			
 			//	NF-e
 			if (MLBRNotaFiscalDocRef.LBR_FISCALDOCREFTYPE_NF_E.equals(docRef.getLBR_FiscalDocRefType()))
