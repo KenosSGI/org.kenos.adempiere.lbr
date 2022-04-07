@@ -528,7 +528,7 @@ public class NFeXMLGenerator
 		{
 			// 0 - Sem Intermediador
 			// 1 - Com Intermediador/Marketplace
-			ide.setIndIntermed(IndIntermed.X_1);
+			ide.setIndIntermed(IndIntermed.X_0);
 		}
 		Timestamp dateDocRef = null;
 		
